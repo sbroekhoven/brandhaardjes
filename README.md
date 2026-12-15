@@ -1,8 +1,19 @@
 # brandhaardjes
 
-[brandhaardjes.nl](https://brandhaardjes.nl) puts protests, riots, blockades, occupations, strikes, vigils and visits by prominent foreign figures in the Netherlands on a map, with a timeline, filters and RSS feeds. The site is static (Hugo + [Pico CSS](https://picocss.com) + Leaflet with the [PDOK BRT](https://www.pdok.nl) map) and is updated every half hour.
+[brandhaardjes.nl](https://brandhaardjes.nl) puts protests, riots, blockades, occupations, strikes, vigils and visits by prominent foreign figures in the Netherlands on a map, with a timeline, filters and RSS feeds. The site is static (Hugo + [Pico CSS](https://picocss.com) + [Leaflet](https://leafletjs.com) with [OpenStreetMap](https://www.openstreetmap.org/copyright) tiles). While the collector ran, it was updated every half hour.
 
-This repository holds the collector that finds and publishes the events. The Hugo site (layouts, own pages) is in [brandhaardjes_web](https://github.com/sbroekhoven/brandhaardjes_web). It is in Dutch with an English version under `/en/`.
+This repository holds only the collector that finds and publishes the events. The website is in Dutch with an English version under `/en/`.
+
+## Two repositories
+
+The Hugo site and all its content used to live in this repository (under `site/`, and before that at the root). They have moved to their own repository, [brandhaardjes_web](https://github.com/sbroekhoven/brandhaardjes_web):
+
+| Repository | Holds |
+|---|---|
+| **brandhaardjes** (this one) | The Go collector, its configuration, the JSON schema and the deployment guide. |
+| [**brandhaardjes_web**](https://github.com/sbroekhoven/brandhaardjes_web) | The Hugo site: `hugo.toml`, layouts, CSS/JS, i18n, hand-written pages (`over`, `methode`, `gebruik`), update posts, and the generated events (`content/events/`, `static/data/events.json`). It also builds and publishes the site. |
+
+The collector writes its output into a working copy of brandhaardjes_web and pushes it there (see step 8 below). There is no Hugo content in this repository any more.
 
 ## How it works
 
@@ -29,8 +40,10 @@ This repository holds the collector that finds and publishes the events. The Hug
 cmd/brandhaardjes/      the command
 internal/
   config/               YAML configuration (unknown keys are an error)
+  model/                shared types (items, events, sources)
   store/                SQLite: raw items, events, geocoding cache, runs
-  sources/              rss, brave, rightsforum, watkanikdoen, activismeagenda, bekendmakingen
+  sources/              rss, brave, rightsforum, watkanikdoen, activismeagenda, bekendmakingen,
+                        and article (reads a single page for `add`)
   classify/             keyword filter and the Claude Code call
   geocode/              PDOK Locatieserver
   events/               building, merging and naming events
@@ -84,7 +97,7 @@ The development configuration writes the generated events into `./tmp/site` (git
 
 ## Writing pages
 
-Hand-written pages are ordinary Hugo content in `content/` of [brandhaardjes_web](https://github.com/sbroekhoven/brandhaardjes_web): `over.md`, `gebruik.md` and posts in `updates/`, each with an English translation in `*.en.md`. Push to its `main` and the site is rebuilt.
+Pages are not written in this repository. They are ordinary Hugo content in `content/` of [brandhaardjes_web](https://github.com/sbroekhoven/brandhaardjes_web): `over.md`, `methode.md`, `gebruik.md` and posts in `updates/`, each with an English translation in `*.en.md`. Push to its `main` and the site is rebuilt. Layouts, styling and the source-rating table (`data/sources.yaml`) are there too.
 
 ## Sources and respect
 
