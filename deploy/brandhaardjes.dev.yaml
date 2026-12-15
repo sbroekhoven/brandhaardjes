@@ -1,0 +1,55 @@
+# Local development: no git publishing, output in ./tmp/site (git-ignored).
+# go run ./cmd/brandhaardjes -config deploy/brandhaardjes.dev.yaml update
+# To see the output in the site, set events_dir to ../brandhaardjes_web and run hugo server there.
+# The events are tracked in that repository, so undo it afterwards:
+#   git -C ../brandhaardjes_web restore content/events static/data/events.json
+#   git -C ../brandhaardjes_web clean -fd content/events
+
+database: ./tmp/brandhaardjes.db
+events_dir: ./tmp/site
+
+publish:
+  enabled: false
+
+claude:
+  enabled: true
+  path: claude
+  model: haiku
+  max_calls: 3
+
+domains:
+  nos.nl: B
+  nu.nl: B
+  at5.nl: B
+  omroepwest.nl: B
+  dutchnews.nl: C
+  politie.nl: {reliability: A, evidence: official}
+
+blocked_domains:
+  - news-pravda.com
+
+sources:
+  - name: watkanikdoen
+    type: watkanikdoen
+  - name: rightsforum
+    type: rightsforum
+  - name: activismeagenda
+    type: activismeagenda
+    reliability: D
+  - name: nos-binnenland
+    type: rss
+    url: https://feeds.nos.nl/nosnieuwsbinnenland
+  - name: nu-binnenland
+    type: rss
+    url: https://www.nu.nl/rss/Binnenland
+  - name: at5
+    type: rss
+    url: https://rss.at5.nl/rss
+  - name: omroep-west
+    type: rss
+    url: https://www.omroepwest.nl/rss/index.xml
+  - name: dutchnews
+    type: rss
+    url: https://www.dutchnews.nl/feed/
+  - name: gemeenteblad
+    type: bekendmakingen

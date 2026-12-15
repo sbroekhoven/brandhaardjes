@@ -1,0 +1,240 @@
+{
+ "events": [
+  {
+   "id": 15484,
+   "url": "https://activismeagenda.nl/event/wij-werken-hier-niet-aan-mee-hoor-je-het-luchtalarm-leg-je-werk-neer-trek-rood-aan-stap-15-minuten-naar-buiten-overal-2026-11-02/",
+   "title": "Wij werken hier niet aan mee. Hoor je het luchtalarm? Leg je werk neer. Trek rood aan. Stap 15 minuten naar buiten | Overal",
+   "description": "<p><strong>Overal</strong> Overal</p>",
+   "start_date": "2026-11-02 12:00:00",
+   "end_date": "2026-11-02 23:59:00",
+   "all_day": false,
+   "website": "https://wijwerkenhiernietaanmee.nl",
+   "categories": [
+    {
+     "name": "Demonstraties",
+     "slug": "demonstratie",
+     "term_group": 0,
+     "term_taxonomy_id": 8,
+     "taxonomy": "tribe_events_cat",
+     "description": "Overzicht van toekomstige lokale demonstraties verspreid door heel Nederland.",
+     "parent": 0,
+     "count": 1226,
+     "filter": "raw",
+     "id": 8,
+     "urls": {
+      "self": "https://activismeagenda.nl/wp-json/tribe/events/v1/categories/8",
+      "collection": "https://activismeagenda.nl/wp-json/tribe/events/v1/categories"
+     }
+    }
+   ],
+   "status": "publish"
+  },
+  {
+   "id": 15485,
+   "url": "https://activismeagenda.nl/event/protest-in-stilte-apeldoorn-2026-11-02/",
+   "title": "Protest in stilte | Apeldoorn",
+   "description": "<p><strong>Marktplein, Apeldoorn NL</strong> Apeldoorn</p>",
+   "start_date": "2026-11-02 17:00:00",
+   "end_date": "2026-11-02 17:30:00",
+   "all_day": false,
+   "website": "https://www.instagram.com/apeldoorn4palestine/",
+   "categories": [
+    {
+     "name": "Demonstraties",
+     "slug": "demonstratie",
+     "term_group": 0,
+     "term_taxonomy_id": 8,
+     "taxonomy": "tribe_events_cat",
+     "description": "Overzicht van toekomstige lokale demonstraties verspreid door heel Nederland.",
+     "parent": 0,
+     "count": 1226,
+     "filter": "raw",
+     "id": 8,
+     "urls": {
+      "self": "https://activismeagenda.nl/wp-json/tribe/events/v1/categories/8",
+      "collection": "https://activismeagenda.nl/wp-json/tribe/events/v1/categories"
+     }
+    }
+   ],
+   "status": "publish"
+  },
+  {
+   "id": 9696,
+   "url": "https://activismeagenda.nl/event/24-uurs-wake-voor-gaza-bij-ministerie-voor-buza-kom-namen-voorlezen-ministerie-van-buitenlandse-zaken-den-haag-2026-11-04/",
+   "title": "24 uurs Wake voor Gaza bij Ministerie voor BuZa &#8211; Kom namen voorlezen &#8211; Ministerie van Buitenlandse zaken | Den Haag",
+   "description": "<p><strong>Rijnstraat 8, Den Haag NL</strong> Den Haag</p>",
+   "start_date": "2026-11-04 10:00:00",
+   "end_date": "2026-11-04 18:30:00",
+   "all_day": false,
+   "website": "https://www.rotterdampalestinacoalitie.nl/",
+   "categories": [
+    {
+     "name": "Demonstraties",
+     "slug": "demonstratie",
+     "term_group": 0,
+     "term_taxonomy_id": 8,
+     "taxonomy": "tribe_events_cat",
+     "description": "Overzicht van toekomstige lokale demonstraties verspreid door heel Nederland.",
+     "parent": 0,
+     "count": 1226,
+     "filter": "raw",
+     "id": 8,
+     "urls": {
+      "self": "https://activismeagenda.nl/wp-json/tribe/events/v1/categories/8",
+      "collection": "https://activismeagenda.nl/wp-json/tribe/events/v1/categories"
+     }
+    }
+   ],
+   "status": "publish"
+  },
+  {
+   "id": 15488,
+   "url": "https://activismeagenda.nl/event/vlaggen-voor-palestina-amsterdam-noord-2026-11-04/",
+   "title": "Vlaggen voor Palestina | Amsterdam Noord",
+   "description": "<p><strong>Gerben Wagenaarbrug, Kraaienplein 1, Amsterdam Noord NL</strong> Amsterdam Noord</p>",
+   "start_date": "2026-11-04 15:30:00",
+   "end_date": "2026-11-04 18:30:00",
+   "all_day": false,
+   "website": "https://www.instagram.com/vlaggen4palestinanl/",
+   "categories": [
+    {
+     "name": "Palestina",
+     "slug": "palestina",
+     "term_group": 0,
+     "term_taxonomy_id": 12,
+     "taxonomy": "tribe_events_cat",
+     "description": "Overzicht van alle Pro-Palestina demonstraties en protesten die solidariteit uitspreken voor Gaza. Lokale steunbetuigingen verspreid door heel Nederland.",
+     "parent": 8,
+     "count": 253,
+     "filter": "raw",
+     "id": 12,
+     "urls": {
+      "self": "https://activismeagenda.nl/wp-json/tribe/events/v1/categories/12",
+      "collection": "https://activismeagenda.nl/wp-json/tribe/events/v1/categories",
+      "up": "https://activismeagenda.nl/wp-json/tribe/events/v1/categories/8"
+     }
+    }
+   ],
+   "status": "publish"
+  },
+  {
+   "id": 15492,
+   "url": "https://activismeagenda.nl/event/gemeentehuis-essen-be-2026-11-05/",
+   "title": "Gemeentehuis Essen BE",
+   "description": "<p><strong>Gemeentehuis Essen BE</strong> Gemeentehuis Essen</p>",
+   "start_date": "2026-11-05 19:00:00",
+   "end_date": "2026-11-05 20:00:00",
+   "all_day": false,
+   "website": "https://www.facebook.com/groups/1387786920013907",
+   "categories": [
+    {
+     "name": "Demonstraties",
+     "slug": "demonstratie",
+     "term_group": 0,
+     "term_taxonomy_id": 8,
+     "taxonomy": "tribe_events_cat",
+     "description": "Overzicht van toekomstige lokale demonstraties verspreid door heel Nederland.",
+     "parent": 0,
+     "count": 1226,
+     "filter": "raw",
+     "id": 8,
+     "urls": {
+      "self": "https://activismeagenda.nl/wp-json/tribe/events/v1/categories/8",
+      "collection": "https://activismeagenda.nl/wp-json/tribe/events/v1/categories"
+     }
+    }
+   ],
+   "status": "publish"
+  },
+  {
+   "id": 15495,
+   "url": "https://activismeagenda.nl/event/protest-gesprek-en-ontmoeting-simonsplein-doetinchem-2026-11-06/",
+   "title": "Protest, gesprek en ontmoeting | Simonsplein Doetinchem",
+   "description": "<p><strong>Simonsplein Doetinchem</strong> Simonsplein Doetinchem</p>",
+   "start_date": "2026-11-06 10:00:00",
+   "end_date": "2026-11-06 12:00:00",
+   "all_day": false,
+   "website": "https://www.instagram.com/achterhoek4palestine/",
+   "categories": [
+    {
+     "name": "Demonstraties",
+     "slug": "demonstratie",
+     "term_group": 0,
+     "term_taxonomy_id": 8,
+     "taxonomy": "tribe_events_cat",
+     "description": "Overzicht van toekomstige lokale demonstraties verspreid door heel Nederland.",
+     "parent": 0,
+     "count": 1226,
+     "filter": "raw",
+     "id": 8,
+     "urls": {
+      "self": "https://activismeagenda.nl/wp-json/tribe/events/v1/categories/8",
+      "collection": "https://activismeagenda.nl/wp-json/tribe/events/v1/categories"
+     }
+    }
+   ],
+   "status": "publish"
+  },
+  {
+   "id": 15231,
+   "url": "https://activismeagenda.nl/event/de-rode-lijn-voorbij-geen-geld-voor-genocide-amsterdam-2026-11-08/",
+   "title": "De Rode Lijn voorbij: Geen Geld voor Genocide | Amsterdam",
+   "description": "<p><strong>Museumplein, Amsterdam NL</strong> Amsterdam</p>",
+   "start_date": "2026-11-08 13:00:00",
+   "end_date": "2026-11-08 23:59:00",
+   "all_day": false,
+   "website": "/nieuws/rode-lijn-4",
+   "categories": [
+    {
+     "name": "Demonstraties",
+     "slug": "demonstratie",
+     "term_group": 0,
+     "term_taxonomy_id": 8,
+     "taxonomy": "tribe_events_cat",
+     "description": "Overzicht van toekomstige lokale demonstraties verspreid door heel Nederland.",
+     "parent": 0,
+     "count": 1226,
+     "filter": "raw",
+     "id": 8,
+     "urls": {
+      "self": "https://activismeagenda.nl/wp-json/tribe/events/v1/categories/8",
+      "collection": "https://activismeagenda.nl/wp-json/tribe/events/v1/categories"
+     }
+    }
+   ],
+   "status": "publish"
+  },
+  {
+   "id": 15370,
+   "url": "https://activismeagenda.nl/event/sit-in-station-nijmegen-info-www-nijmegen4palestine-nl-2026-11-12/",
+   "title": "Sit &#8211; in- station Nijmegen | info: www.nijmegen4palestine.nl",
+   "description": "<p><strong>info: www.nijmegen4palestine.nl</strong> info: www.nijmegen4palestine.nl</p>",
+   "start_date": "2026-11-12 18:00:00",
+   "end_date": "2026-11-12 23:59:00",
+   "all_day": false,
+   "website": "https://www.planteenolijfboom.nl/demonstraties",
+   "categories": [
+    {
+     "name": "Palestina",
+     "slug": "palestina",
+     "term_group": 0,
+     "term_taxonomy_id": 12,
+     "taxonomy": "tribe_events_cat",
+     "description": "Overzicht van alle Pro-Palestina demonstraties en protesten die solidariteit uitspreken voor Gaza. Lokale steunbetuigingen verspreid door heel Nederland.",
+     "parent": 8,
+     "count": 253,
+     "filter": "raw",
+     "id": 12,
+     "urls": {
+      "self": "https://activismeagenda.nl/wp-json/tribe/events/v1/categories/12",
+      "collection": "https://activismeagenda.nl/wp-json/tribe/events/v1/categories",
+      "up": "https://activismeagenda.nl/wp-json/tribe/events/v1/categories/8"
+     }
+    }
+   ],
+   "status": "publish"
+  }
+ ],
+ "total": 8,
+ "total_pages": 1
+}

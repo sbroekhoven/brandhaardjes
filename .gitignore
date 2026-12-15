@@ -1,0 +1,13 @@
+# Binaries and test output
+/brandhaardjes
+*.test
+*.out
+coverage.*
+
+# Local data and configuration
+/tmp/
+/brandhaardjes.yaml
+.env
+
+# GoReleaser output
+/dist/

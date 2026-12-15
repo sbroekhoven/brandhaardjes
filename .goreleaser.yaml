@@ -1,0 +1,49 @@
+# Make sure to check the documentation at https://goreleaser.com
+version: 2
+
+before:
+  hooks:
+    - go mod tidy
+builds:
+  - main: ./cmd/brandhaardjes
+    binary: brandhaardjes
+    env:
+      - CGO_ENABLED=0
+    # The collector uses Unix file locking and is meant for Linux servers
+    goos:
+      - linux
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w -X main.version={{.Version}} -X main.commit={{.Commit}} -X main.date={{.Date}}
+
+archives:
+  - formats: [tar.gz]
+    # this name template makes the OS and Arch compatible with the results of uname.
+    name_template: >-
+      {{ .ProjectName }}_
+      {{- title .Os }}_
+      {{- if eq .Arch "amd64" }}x86_64
+      {{- else if eq .Arch "386" }}i386
+      {{- else }}{{ .Arch }}{{ end }}
+      {{- if .Arm }}v{{ .Arm }}{{ end }}
+    files:
+      - README.md
+      - deploy/README.md
+      - deploy/SKILL.md
+      - deploy/brandhaardjes.example.yaml
+      - deploy/crontab.example
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - '^docs:'
+      - '^test:'
+
+# modifies the release on GitHub
+release:
+  github:
+    owner: sbroekhoven
+    name: brandhaardjes

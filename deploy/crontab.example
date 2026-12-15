@@ -1,0 +1,8 @@
+# Your own crontab (crontab -e). Set BH_HOME to the directory from deploy/README.md,
+# e.g. /opt/app/brandhaardjes.nl or /home/you/brandhaardjes (cron does not expand ~ here).
+# Every half hour: collect, classify, export and publish. A run that starts while the previous one
+# is still busy logs "skipped" and exits.
+SHELL=/bin/sh
+BH_HOME=/opt/app/brandhaardjes.nl
+
+*/30 * * * * . "$BH_HOME/etc/env" && "$BH_HOME/bin/brandhaardjes" -config "$BH_HOME/etc/brandhaardjes.yaml" update >> "$BH_HOME/log/brandhaardjes.log" 2>&1

@@ -1,0 +1,224 @@
+# brandhaardjes configuration. Unknown settings are an error, so a typo doesn't go unnoticed.
+# Paths follow the layout in deploy/README.md. Use full paths: ~ and $BH_HOME are not expanded.
+
+database: /opt/app/brandhaardjes.nl/data/brandhaardjes.db
+
+# A git working copy of the site repository (sbroekhoven/brandhaardjes_web) with main checked out.
+# The export writes content/events/ and static/data/events.json here; publishing commits only those.
+events_dir: /opt/app/brandhaardjes.nl/events
+
+user_agent: "brandhaardjes/1.0 (+https://brandhaardjes.nl/over/)"
+timeout: 30s
+
+publish:
+  enabled: true
+  remote: origin
+  branch: main
+  author: "brandhaardjes <noreply@brandhaardjes.nl>"
+  # Optional: start a GitHub Actions workflow after each push, for a build that a push does not start
+  # by itself. The token needs "Actions: Read and write" on that repository.
+  # dispatch:
+  #   repo: sbroekhoven/brandhaardjes_web
+  #   workflow: build.yml
+  #   ref: main
+  #   token_env: GITHUB_TOKEN
+
+# Claude Code reads the news items (claude -p, no tools), as the user that runs brandhaardjes.
+claude:
+  enabled: true
+  path: /home/you/.local/bin/claude  # full path, cron has a short PATH (see: command -v claude)
+  model: haiku
+  timeout: 5m
+  batch: 10      # items per call
+  max_calls: 6   # calls per run; the rest waits for the next run
+
+brave:
+  api_key_env: BRAVE_API_KEY  # the key itself goes in the environment, e.g. in the crontab
+
+retention:
+  skipped_items: 720h  # forget non-events after 30 days
+  max_attempts: 3
+
+# Ask the Wayback Machine (web.archive.org) to keep a copy of each source of an event, so it can still
+# be checked when the article changes or goes offline. Save Page Now is slow and allows only a few
+# requests per minute, so a run sends a handful and the rest follow in later runs.
+archive:
+  enabled: true
+  per_run: 5
+
+# Source ratings (Admiralty system, explained on /methode/ of the site):
+#   reliability  A completely reliable, B usually reliable, C fairly reliable, D not usually reliable,
+#                E unreliable, F cannot be judged
+#   evidence     official (government notices, police), news (journalism), agenda (announcements by
+#                organisers or protest agendas), search (search results from anywhere)
+# A source without a rating gets the default of its type: rss C/news, brave F/search, agendas
+# C/agenda, bekendmakingen A/official. Articles on a site listed under domains get the rating of that
+# site, whichever source found them: a NOS article that came in through Brave or Google Alerts
+# counts as NOS. Keep data/sources.yaml in the site repository (brandhaardjes_web) in step with these
+# ratings: the methode page shows it.
+domains:
+  # Public broadcasters and newspapers with an editorial board and corrections policy
+  nos.nl: B
+  nu.nl: B
+  rtl.nl: B
+  anp.nl: B
+  ad.nl: B
+  volkskrant.nl: B
+  trouw.nl: B
+  nrc.nl: B
+  parool.nl: B
+  telegraaf.nl: B
+  at5.nl: B
+  nhnieuws.nl: B
+  omroepwest.nl: B
+  rijnmond.nl: B
+  rtvutrecht.nl: B
+  gld.nl: B
+  omroepbrabant.nl: B
+  l1.nl: B
+  omroepzeeland.nl: B
+  rtvoost.nl: B
+  rtvnoord.nl: B
+  rtvdrenthe.nl: B
+  omropfryslan.nl: B
+  omroepflevoland.nl: B
+  # English-language rewrites of Dutch news
+  dutchnews.nl: C
+  nltimes.nl: C
+  # Official sources
+  politie.nl: {reliability: A, evidence: official}
+  om.nl: {reliability: A, evidence: official}
+  rijksoverheid.nl: {reliability: A, evidence: official}
+  officielebekendmakingen.nl: {reliability: A, evidence: official}
+
+# Sites whose articles are never used: items from them are dropped when collected, and the export
+# leaves them out, so an event that already appeared on the site disappears. A domain includes all
+# its subdomains: news-pravda.com also blocks dutch.news-pravda.com.
+blocked_domains:
+  - news-pravda.com  # Pravda network ("Portal Kombat"), pro-Kremlin disinformation
+
+# keywords: news items must mention one of these (at the start of a word) to be sent to Claude.
+# Leave out to use the built-in list (see internal/config/config.go).
+
+sources:
+  # Agendas: announced actions, with date, time and place
+  - name: watkanikdoen
+    type: watkanikdoen
+  - name: rightsforum
+    type: rightsforum
+    interval: 2h
+  # activismeagenda.nl: many actions, mostly copied from organisers' calendars by a scraper; the
+  # operator is not named. Rated D until it proves accurate; raise it to C when it does.
+  - name: activismeagenda
+    type: activismeagenda
+    interval: 1h
+    reliability: D
+
+  # National news
+  - name: nos-binnenland
+    type: rss
+    url: https://feeds.nos.nl/nosnieuwsbinnenland
+  - name: nu-binnenland
+    type: rss
+    url: https://www.nu.nl/rss/Binnenland
+  - name: rtl-nieuws
+    type: rss
+    url: https://www.rtl.nl/rss.xml
+  - name: nos-politiek
+    type: rss
+    url: https://feeds.nos.nl/nosnieuwspolitiek
+  - name: ad
+    type: rss
+    url: https://www.ad.nl/home/rss.xml
+  - name: volkskrant
+    type: rss
+    url: https://www.volkskrant.nl/voorpagina/rss.xml
+  - name: trouw
+    type: rss
+    url: https://www.trouw.nl/voorpagina/rss.xml
+  - name: nrc
+    type: rss
+    url: https://www.nrc.nl/rss/
+  - name: parool-amsterdam
+    type: rss
+    url: https://www.parool.nl/amsterdam/rss.xml
+
+  # Dutch news in English
+  - name: dutchnews
+    type: rss
+    url: https://www.dutchnews.nl/feed/
+  - name: nltimes
+    type: rss
+    url: https://nltimes.nl/rss
+
+  # Official municipal notices (Gemeenteblad): emergency orders and security risk areas.
+  # query: words of which one must be in the title (default: noodverordening noodbevel veiligheidsrisicogebied)
+  - name: gemeenteblad
+    type: bekendmakingen
+    interval: 1h
+
+  # Regional news
+  - name: at5
+    type: rss
+    url: https://rss.at5.nl/rss
+  - name: nh-nieuws
+    type: rss
+    url: https://rss.nhnieuws.nl/rss
+  - name: omroep-west
+    type: rss
+    url: https://www.omroepwest.nl/rss/index.xml
+  - name: rijnmond
+    type: rss
+    url: https://www.rijnmond.nl/rss/index.xml
+  - name: rtv-utrecht
+    type: rss
+    url: https://www.rtvutrecht.nl/rss/index.xml
+  - name: omroep-gelderland
+    type: rss
+    url: https://www.gld.nl/rss/index.xml
+  - name: omroep-brabant
+    type: rss
+    url: https://www.omroepbrabant.nl/rss
+  - name: l1
+    type: rss
+    url: https://www.l1.nl/rss/index.xml
+  - name: omroep-zeeland
+    type: rss
+    url: https://www.omroepzeeland.nl/rss/index.xml
+  - name: rtv-oost
+    type: rss
+    url: https://www.rtvoost.nl/rss/index.xml
+  - name: rtv-noord
+    type: rss
+    url: https://www.rtvnoord.nl/rss/index.xml
+  - name: rtv-drenthe
+    type: rss
+    url: https://www.rtvdrenthe.nl/rss/index.xml
+  - name: omrop-fryslan
+    type: rss
+    url: https://www.omropfryslan.nl/rss/index.xml
+
+  # Google Alerts: create an alert with "Deliver to: RSS feed" and paste its feed address.
+  # Suggested alerts (language Dutch, region Netherlands, "all results"):
+  #   demonstratie | rellen OR ongeregeldheden | "ME ingezet" | noodbevel OR noodverordening |
+  #   blokkade snelweg | staatsbezoek Nederland | bezetting universiteit
+  # - name: alert-demonstratie
+  #   type: rss
+  #   url: https://www.google.com/alerts/feeds/00000000000000000000/0000000000000000000
+
+  # Brave News Search: every query costs one API call, so limit how often it runs
+  - name: brave-demonstratie
+    type: brave
+    query: demonstratie Nederland
+    freshness: pd
+    interval: 3h
+  - name: brave-rellen
+    type: brave
+    query: rellen ME politie
+    freshness: pd
+    interval: 3h
+  - name: brave-bezoek
+    type: brave
+    query: staatsbezoek OR "bezoekt Nederland" president premier
+    freshness: pw
+    interval: 6h
